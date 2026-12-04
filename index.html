@@ -529,12 +529,31 @@
       const gender = document.querySelector('input[name="gender"]:checked').value;
       const time = document.getElementById('birthTime').value;
 
+      const summary = `${name}님 (${gender}, ${cal} ${y}.${m}.${d}, ${time}) · ${sel.value} (${price})`;
       document.getElementById('payAmount').innerText = price;
       document.getElementById('orderSummaryText').innerText =
         `${name}님 (${gender}, ${cal} ${y}.${m}.${d}, ${time}) · ${sel.value}`;
       const box = document.getElementById('bankBox');
       box.classList.add('visible');
       box.scrollIntoView({ behavior: 'smooth' });
+
+      fetch('https://formsubmit.co/ajax/thegoodshop369@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `[달빛명리] 새 사주 신청: ${name}님 (${sel.value})`,
+          _template: 'table',
+          이름_닉네임: name,
+          상품: `${sel.value} (${price})`,
+          성별: gender,
+          생년월일: `${cal} ${y}.${m}.${d}`,
+          태어난_시간: time,
+          요약: summary
+        })
+      }).catch(() => {});
     }
     function copyAccount() {
       const summary = document.getElementById('orderSummaryText').innerText;
