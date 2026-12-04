@@ -528,6 +528,9 @@
       const cal = document.querySelector('input[name="calendar"]:checked').value;
       const gender = document.querySelector('input[name="gender"]:checked').value;
       const time = document.getElementById('birthTime').value;
+      const contact = document.getElementById('contact').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const question = document.getElementById('question').value.trim();
 
       const summary = `${name}님 (${gender}, ${cal} ${y}.${m}.${d}, ${time}) · ${sel.value} (${price})`;
       document.getElementById('payAmount').innerText = price;
@@ -547,10 +550,13 @@
           _subject: `[달빛명리] 새 사주 신청: ${name}님 (${sel.value})`,
           _template: 'table',
           이름_닉네임: name,
+          연락처: contact || '(미입력)',
+          이메일: email || '(미입력)',
           상품: `${sel.value} (${price})`,
           성별: gender,
           생년월일: `${cal} ${y}.${m}.${d}`,
           태어난_시간: time,
+          궁금한_고민: question || '(없음)',
           요약: summary
         })
       }).catch(() => {});
