@@ -456,8 +456,8 @@
           <h4>✅ 접수가 준비되었습니다! 입금 후 완료됩니다</h4>
           <p style="font-size:13px; color:#555;" id="orderSummaryText"></p>
           <div class="bank-info">
-            <div><strong>은행:</strong> 신한은행</div>
-            <div><strong>계좌번호:</strong> <span id="acctNo">110509262915</span></div>
+            <div><strong>은행:</strong> 하나은행</div>
+            <div><strong>계좌번호:</strong> <span id="acctNo">38091073976207</span></div>
             <div><strong>예금주:</strong> 오수정</div>
             <div><strong>입금액:</strong> <strong style="color:#ff6f0f;" id="payAmount">21,000원</strong></div>
           </div>
@@ -563,13 +563,13 @@
     }
     function copyAccount() {
       const summary = document.getElementById('orderSummaryText').innerText;
-      const text = `신한은행 110509262915 오수정\n[신청 내역] ${summary}`;
+      const text = `하나은행 38091073976207 오수정\n[신청 내역] ${summary}`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).then(() => {
           alert('계좌번호와 신청 요약이 복사되었습니다! 당근 채팅에 붙여넣어 주세요.');
         });
       } else {
-        alert('계좌번호: 신한은행 110509262915 (오수정)');
+        alert('계좌번호: 하나은행 38091073976207 (오수정)');
       }
     }
   </script>
